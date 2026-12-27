@@ -48,6 +48,8 @@ document.addEventListener('click',e=>{setTimeout(bulk,0);const t=e.target.closes
  set(t.dataset.expo);if(id('q'))location.reload()});
 addEventListener('hashchange',()=>{if(hs()){if(!here&&ex!=='them')set('them');go()}});
 if(PLAN&&lec)cards();
+/* страница по теми: в реда за мястото главата се нарича “гл.”, а не “§” (надписът идва от site.js) */
+if(part){const w=document.querySelector('.where');if(w){const fx=()=>{const t=w.textContent,r=t.replace(/§\u202f(\d+) /,'гл.\u00a0$1. ');if(r!==t)w.textContent=r};new MutationObserver(fx).observe(w,{childList:true,characterData:true,subtree:true});fx()}}
 window.TGX={heads:heads()};
 if(!here&&hs()&&ex!=='them')set('them');else apply();go();bulk();addEventListener('hashchange',()=>setTimeout(bulk,60));
 /* връщане от друга страница (кеш на браузъра): изложението е това на страницата */
