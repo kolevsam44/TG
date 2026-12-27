@@ -1,7 +1,7 @@
 /* TG, експериментална версия (по модела на MSQF26): избор на изложение (по семинари / тематично изложение), съдържание на текста
    по теми и “свий”/“развий” при изглед “по точки”. Не зависи от site.js. */
 (()=>{'use strict';
-const $$=(s,e=document)=>[...e.querySelectorAll(s)],B=document.body,id=x=>document.getElementById(x);
+const $$=(s,e=document)=>[...e.querySelectorAll(s)],B=document.body,id=x=>document.getElementById(x),EN=document.documentElement.lang==='en';
 const LS={g(k){try{return localStorage.getItem('tg.'+k)}catch(_){return null}},s(k,v){try{localStorage.setItem('tg.'+k,v)}catch(_){}}};
 const PLAN=B.hasAttribute('data-plan');   /* първо предаване: има само план, текстът е в страниците на семинарите */
 const lec=B.dataset.lec,part=B.dataset.them,here=PLAN?null:lec?'lec':part?'them':null,hs=()=>/^#(ch|part)-/.test(location.hash);
@@ -49,7 +49,13 @@ document.addEventListener('click',e=>{setTimeout(bulk,0);const t=e.target.closes
 addEventListener('hashchange',()=>{if(hs()){if(!here&&ex!=='them')set('them');go()}});
 if(PLAN&&lec)cards();
 /* страница по теми: в реда за мястото главата се нарича “гл.”, а не “§” (надписът идва от site.js) */
-if(part){const w=document.querySelector('.where');if(w){const fx=()=>{const t=w.textContent,r=t.replace(/§\u202f(\d+) /,'гл.\u00a0$1. ');if(r!==t)w.textContent=r};new MutationObserver(fx).observe(w,{childList:true,characterData:true,subtree:true});fx()}}
+if(part){const w=document.querySelector('.where');if(w){const fx=()=>{const t=w.textContent,r=t.replace(/§\u202f(\d+) /,(EN?'Ch.':'гл.')+'\u00a0$1. ');if(r!==t)w.textContent=r};new MutationObserver(fx).observe(w,{childList:true,characterData:true,subtree:true});fx()}}
+/* от началната страница, отворена на глава (index.html#ch-40), бутонът за езика води към същата глава */
+document.addEventListener('click',e=>{const t=e.target.closest('a[data-lang]');if(t&&!document.querySelector('.where')&&/^#ch-\d+$/.test(location.hash)&&!t.href.includes('#'))t.href=t.getAttribute('href')+location.hash},true);
+/* английските страници: във филтъра на понятията ' и ’ са едно и също */
+if(EN)document.addEventListener('input',e=>{const f=e.target;if(f.id==='tf'&&f.value.includes("'")){const p=f.selectionStart;f.value=f.value.replace(/'/g,'’');f.setSelectionRange(p,p)}},true);
+/* английските страници: подсказката за търсенето от общия site.js се заменя (site.js е общ с основния сайт и не се променя) */
+if(EN){const c=id('cn');if(c){const fx=()=>{const t=c.textContent,r=t.replace('The search is in the text of all lectures. One can also search by a part of a word.','The search covers the text of all seminars. One can also search for a part of a word.');if(r!==t)c.textContent=r};new MutationObserver(fx).observe(c,{childList:true,characterData:true,subtree:true});fx()}}
 window.TGX={heads:heads()};
 if(!here&&hs()&&ex!=='them')set('them');else apply();go();bulk();addEventListener('hashchange',()=>setTimeout(bulk,60));
 /* връщане от друга страница (кеш на браузъра): изложението е това на страницата */

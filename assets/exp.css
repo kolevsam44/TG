@@ -29,3 +29,8 @@ body.outline .ctx2{display:flex;align-items:center;gap:8px;background:var(--card
 .thr small{display:block;font:600 11.5px/1.3 var(--ui);color:var(--mut);letter-spacing:.02em}.thr i{font-style:normal;color:var(--mut);font-weight:400}
 .card section.s3>h4{margin:1.1em 0 .45em}
 .thc summary{grid-template-columns:auto minmax(0,1fr) auto}.thc summary .t{min-width:0}
+/* двуезичният сайт: в лентата има и бутон за езика (четири бутона) */
+.ctl.l4{grid-template-columns:1.3fr 1.2fr .55fr .95fr}
+
+/* английското издание няма редакторски изглед: редовете “From: Seminar …” не се показват, дори да е избран на българските страници */
+html[lang="en"] .only-ed{display:none!important}
